@@ -1,12 +1,14 @@
 # simple-gitmoji-committer
 
-A simple CLI tool for adding Gitmoji to commit messages interactively. This tool allows you to search for and select a Gitmoji to add to your commit message, making it quick and easy to improve commit readability and expressiveness.
+English | [日本語](./README.ja.md)
 
-![Simple Gitmoji Committer](./simple-gitmoji-committer.gif)
+Pick a [Gitmoji](https://gitmoji.dev), type a message, done. No setup, no config file, no network access.
 
-## Installation
+![Choosing a Gitmoji by typing a word, then entering a commit message](./simple-gitmoji-committer.gif)
 
-To install `simple-gitmoji-committer`, you can use `npm`:
+## Install
+
+Requires Node.js 22.22.2+, 24.15+ or 26+.
 
 ```bash
 npm install -g simple-gitmoji-committer
@@ -14,51 +16,36 @@ npm install -g simple-gitmoji-committer
 
 ## Usage
 
-1. Stage your changes as usual:
+```bash
+git add .
+simple-gitmoji-committer
+```
 
-   ```bash
-   git add .
-   ```
+1. Type to search, or use ↑↓, and press Enter. `bug`, `docs` and `バグ` all work.
+2. Enter your commit message.
 
-2. Run `simple-gitmoji-committer` to start the interactive prompt:
+This creates a commit such as `✨ Add user login`.
 
-   ```bash
-   simple-gitmoji-committer
-   ```
+- The Gitmojis used most in the repository's last 200 commits come first.
+- If a commit hook fails, your message is kept. Fix the problem and run the command again.
+- Ctrl+C cancels without committing.
 
-3. Follow the prompts:
-
-   - Select a Gitmoji by typing keywords to search or by scrolling through the options.
-   - Enter your commit message.
-
-4. After confirming your message, `simple-gitmoji-committer` will generate a commit with the selected Gitmoji and message.
-
-### Example
+For a shorter command, add a git alias and run `git gm`:
 
 ```bash
-$ git add .
-$ simple-gitmoji-committer
-? Choose a Gitmoji for this commit: ✨:sparkles: Introduce new features
-? Enter your commit message: Add user authentication feature
+git config --global alias.gm '!simple-gitmoji-committer'
 ```
 
-The resulting commit message will look like this:
+## Development
 
+```bash
+npm install
+npm test
+npm run lint
 ```
-✨ Add user authentication feature
-```
 
-## Commands
-
-- **`simple-gitmoji-committer`**: Starts the CLI to select a Gitmoji and enter a commit message.
-
-## Scripts
-
-The following npm scripts are available in the project:
-
-- **`npm run lint`**: Runs Prettier and ESLint to check for code formatting and style issues.
-- **`npm run fix`**: Fixes any format and lint issues using Prettier and ESLint.
+`npm run fix` fixes formatting. See [CHANGELOG.md](./CHANGELOG.md) for changes.
 
 ## License
 
-This project is licensed under the MIT License.
+MIT. The list of Gitmojis comes from [gitmoji](https://github.com/carloscuesta/gitmoji) (MIT).

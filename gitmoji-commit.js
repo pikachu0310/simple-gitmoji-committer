@@ -15,7 +15,7 @@ async function commitWithGitmoji() {
 
   const head = tryGit("rev-parse", "--verify", "HEAD");
   const draft = readDraft(draftPath, head);
-  if (draft) console.log("The last commit failed. Your message is still here, so you can edit it or just press Enter.");
+  if (draft) console.log("The last commit failed. Your emoji and message are kept below.");
 
   const emoji = await promptEmojiSelection(draft?.emoji);
   const message = await promptCommitMessage(draft?.message);
@@ -85,10 +85,10 @@ function promptCommitMessage(lastMessage) {
   });
 }
 
-try {
-  process.exitCode = await commitWithGitmoji();
-} catch (error) {
-  const canceled = error.name === "ExitPromptError";
-  console.error(canceled ? "Canceled. Nothing was committed." : `An error occurred: ${error.message}`);
-  process.exitCode = canceled ? 130 : 1;
-}
+commitWithGitmoji()
+  .catch((error) => {
+    const canceled = error.name === "ExitPromptError";
+    console.error(canceled ? "Canceled. Nothing was committed." : `An error occurred: ${error.message}`);
+    return canceled ? 130 : 1;
+  })
+  .then((code) => (process.exitCode = code));
